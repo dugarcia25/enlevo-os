@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F1C15" />
+  <meta name="theme-color" content="#0E1B14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Enlevo • Palco de Aulas Interativo</title>
   <link rel="icon" type="image/png" href="assets/enlevo-logo.png" />
@@ -15,21 +15,20 @@
     :root {
       --bg: #0E1B14;
       --surface: rgba(255, 255, 255, 0.045);
-      --surface2: rgba(255, 255, 255, 0.08);
+      --surface2: rgba(255, 255, 255, 0.085);
       --line: rgba(164, 198, 160, 0.16);
       --line-hi: rgba(164, 198, 160, 0.42);
       --accent: #A4C6A0;
       --thread: #D96B52;
-      --gold: #E8C07D;
       --light: #F6F9F7;
-      --muted: rgba(246, 249, 247, 0.62);
+      --muted: rgba(246, 249, 247, 0.64);
       --linen: #F4EFE6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       height: 100%; width: 100%;
       background:
-        radial-gradient(circle at 82% 14%, rgba(164, 198, 160, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 82% 14%, rgba(164, 198, 160, 0.11) 0%, transparent 44%),
         radial-gradient(circle at 12% 88%, rgba(42, 84, 62, 0.28) 0%, transparent 50%),
         linear-gradient(145deg, #0B1610 0%, #0E1B14 50%, #15281E 100%);
       color: var(--light);
@@ -38,7 +37,7 @@
     }
     .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
 
-    /* TOP BAR */
+    /* TOP BAR (CLEAN — NO APK BUTTON) */
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       padding: 14px 28px 10px; flex-shrink: 0; z-index: 20;
@@ -47,7 +46,7 @@
     .brand img { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line-hi); }
     .brand-txt { display: flex; flex-direction: column; }
     .brand-txt strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1; }
-    .brand-txt small { font-size: 11px; color: var(--accent); letter-spacing: 0.8px; text-transform: uppercase; }
+    .brand-txt small { font-size: 10.5px; color: var(--accent); letter-spacing: 0.9px; text-transform: uppercase; }
     .top-right { display: flex; align-items: center; gap: 10px; }
     .pill-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -57,8 +56,7 @@
       cursor: pointer; text-decoration: none; transition: all 0.15s;
     }
     .pill-btn:hover { background: var(--surface2); border-color: var(--line-hi); }
-    .pill-btn.accent { background: var(--accent); color: #0E1B14; border-color: var(--accent); }
-    .pill-btn.active { background: var(--accent); color: #0E1B14; border-color: var(--accent); }
+    .pill-btn.active, .pill-btn.accent { background: var(--accent); color: #0E1B14; border-color: var(--accent); }
 
     /* STAGE */
     .stage {
@@ -70,20 +68,14 @@
     .hidden { display: none !important; }
 
     /* HERO */
-    .lesson-hero {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      padding: 10px 0 22px; flex-wrap: wrap; gap: 16px;
-    }
+    .lesson-hero { padding: 10px 0 22px; }
     .lesson-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(32px, 4vw, 48px); font-weight: 600; line-height: 1.08; }
     .lesson-hero h1 em { color: var(--accent); font-style: italic; font-weight: 500; }
     .lesson-hero p { color: var(--muted); font-size: 14px; margin-top: 6px; }
 
     /* 4 BIG VISUAL LESSON CARDS */
-    .lessons-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
-    }
+    .lessons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .lesson-card {
-      position: relative; overflow: hidden;
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 22px; padding: 24px 26px; cursor: pointer;
       display: flex; align-items: center; gap: 22px;
@@ -92,80 +84,66 @@
     .lesson-card:hover { transform: translateY(-3px); border-color: var(--line-hi); background: var(--surface2); }
     .lesson-card:active { transform: scale(0.985); }
     .lesson-art {
-      width: 112px; height: 112px; border-radius: 18px; flex-shrink: 0;
+      width: 108px; height: 108px; border-radius: 18px; flex-shrink: 0;
       background: var(--linen); display: flex; align-items: center; justify-content: center;
       box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     }
     .lesson-meta { flex: 1; }
-    .lesson-num { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    .lesson-num { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; color: var(--accent); text-transform: uppercase; margin-bottom: 5px; }
     .lesson-meta h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-weight: 700; margin-bottom: 6px; }
-    .lesson-meta p { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
-    .lesson-cta { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .lesson-meta p { font-size: 13.5px; color: var(--muted); line-height: 1.42; }
+    .lesson-cta { margin-top: 11px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
 
-    /* INTERACTIVE STITCH ANIMATOR BOARD */
-    .board-split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: stretch; }
+    /* INTERACTIVE STITCH BOARD */
+    .board-split { display: grid; grid-template-columns: 1.48fr 1fr; gap: 20px; align-items: stretch; }
     .linen-canvas {
       background: var(--linen); border-radius: 22px;
       padding: 20px; display: flex; flex-direction: column;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.32);
-      position: relative; min-height: 410px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.32); min-height: 420px;
     }
-    .canvas-top {
-      display: flex; align-items: center; justify-content: space-between;
-      color: #1E3327; margin-bottom: 10px;
-    }
+    .canvas-top { display: flex; align-items: center; justify-content: space-between; color: #1E3327; margin-bottom: 8px; }
     .canvas-top strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; }
-    .canvas-top span { font-size: 12.5px; font-weight: 700; background: #E3DDD2; padding: 5px 12px; border-radius: 99px; }
+    .canvas-badge { font-size: 12px; font-weight: 700; background: #E3DDD2; color: #1E3327; padding: 5px 12px; border-radius: 99px; }
     .svg-stage { flex: 1; display: flex; align-items: center; justify-content: center; }
-    .svg-stage svg { width: 100%; height: 270px; overflow: visible; }
+    .svg-stage svg { width: 100%; height: 275px; overflow: visible; }
     .canvas-controls {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding-top: 12px; border-top: 1px solid #DFD8CB; flex-wrap: wrap;
     }
     .ctrl-dark {
       background: #15281E; color: var(--light); border: none; border-radius: 999px;
-      padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+      padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .ctrl-dark.sec { background: #E3DDD2; color: #15281E; }
+    .ctrl-dark.active-spd { background: #D96B52; color: #FFF; }
     .ctrl-dark:hover { opacity: 0.9; }
 
     .info-panel {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: 22px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;
     }
-    .step-box {
-      background: rgba(0,0,0,0.24); border: 1px solid var(--line);
-      border-radius: 14px; padding: 14px 16px;
-    }
+    .step-box { background: rgba(0,0,0,0.24); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
     .step-box .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; margin-bottom: 5px; }
-    .step-box p { font-size: 15px; line-height: 1.45; color: var(--light); }
+    .step-box p { font-size: 15px; line-height: 1.48; color: var(--light); }
     .spec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .spec-chip { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
     .spec-chip small { display: block; font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 3px; }
     .spec-chip span { font-size: 13.5px; font-weight: 600; }
-
     .stitch-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; }
 
-    /* INTERACTIVE TENSION SIMULATOR */
+    /* TENSION & FABRIC */
     .slider-wrap { padding: 14px 0 4px; }
-    .slider-wrap input[type=range] {
-      width: 100%; accent-color: #15281E; height: 8px; cursor: pointer;
-    }
+    .slider-wrap input[type=range] { width: 100%; accent-color: #15281E; height: 8px; cursor: pointer; }
     .tension-scale { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5D52; margin-top: 6px; }
-    .diag-badge {
-      display: inline-block; padding: 6px 14px; border-radius: 99px;
-      font-size: 12.5px; font-weight: 700; margin-bottom: 8px;
-    }
+    .diag-badge { display: inline-block; padding: 6px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
     .diag-ok { background: #A4C6A0; color: #0E1B14; }
     .diag-warn { background: #E8C07D; color: #241908; }
-    .diag-bad { background: #E07A5F; color: #FFFFFF; }
+    .diag-bad { background: #E07A5F; color: #FFF; }
 
-    /* INTERACTIVE FABRIC -> NEEDLE SELECTOR */
     .fabric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
     .fabric-tile {
       background: var(--surface); border: 1.5px solid var(--line);
-      border-radius: 16px; padding: 16px; cursor: pointer; text-align: left;
-      transition: all 0.16s;
+      border-radius: 16px; padding: 16px; cursor: pointer; text-align: left; transition: all 0.16s;
     }
     .fabric-tile:hover { background: var(--surface2); border-color: var(--line-hi); }
     .fabric-tile.active { background: var(--accent); border-color: var(--accent); color: #0E1B14; }
@@ -175,14 +153,11 @@
       background: var(--linen); color: #15281E; border-radius: 20px; padding: 24px 28px;
       display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
     }
-    .needle-badge {
-      background: #15281E; color: var(--accent); border-radius: 16px;
-      padding: 18px 24px; text-align: center; min-width: 160px;
-    }
+    .needle-badge { background: #15281E; color: var(--accent); border-radius: 16px; padding: 18px 24px; text-align: center; min-width: 160px; }
     .needle-badge small { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
     .needle-badge strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; color: var(--light); }
 
-    /* VISUAL CUTTING BOARD (MARGINS) */
+    /* CUTTING BOARD */
     .cut-board { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
     .cut-visual {
       background: var(--linen); border-radius: 22px; padding: 22px;
@@ -196,16 +171,69 @@
     }
     .field-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 12px; }
 
-    /* GALLERY */
-    .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; }
-    .gal-card {
+    /* BLOG & STUDY GUIDES */
+    .sec-label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin: 4px 0 14px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; margin-bottom: 30px; }
+    .blog-card {
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 8px; cursor: pointer; transition: transform 0.15s;
+      border-radius: 20px; padding: 22px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.16s, border-color 0.16s, background 0.16s;
     }
-    .gal-card:hover { transform: translateY(-2px); border-color: var(--line-hi); }
-    .gal-thumb { height: 158px; background: var(--linen); border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 4px; overflow: hidden; }
-    .gal-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .gal-name { font-size: 13px; font-weight: 600; margin-top: 8px; padding: 0 4px; }
+    .blog-card:hover { transform: translateY(-3px); border-color: var(--line-hi); background: var(--surface2); }
+    .blog-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.9px; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    .blog-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1.18; margin-bottom: 6px; }
+    .blog-card p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .blog-foot { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--accent); padding-top: 8px; border-top: 1px solid var(--line); }
+
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .chart-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 10px; cursor: pointer; transition: transform 0.15s;
+    }
+    .chart-card:hover { transform: translateY(-2px); border-color: var(--line-hi); }
+    .chart-thumb { height: 142px; background: var(--linen); border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .chart-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .chart-name { font-size: 13.5px; font-weight: 600; margin-top: 9px; padding: 0 3px; }
+
+    /* BLOG READER MODAL */
+    #articleModal {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(8, 16, 12, 0.92); backdrop-filter: blur(14px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .article-sheet {
+      background: #14261D; border: 1px solid var(--line-hi);
+      border-radius: 24px; width: 100%; max-width: 820px; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .art-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 18px 24px; border-bottom: 1px solid var(--line);
+    }
+    .art-body { padding: 26px 30px 34px; overflow-y: auto; line-height: 1.65; }
+    .art-body h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.12; margin-bottom: 10px; }
+    .art-body .lead { font-size: 15.5px; color: var(--muted); margin-bottom: 22px; }
+    .art-body h4 { color: var(--accent); font-size: 15px; font-weight: 700; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .art-body p, .art-body li { font-size: 15px; color: var(--light); margin-bottom: 10px; }
+    .art-body ul { padding-left: 20px; margin-bottom: 14px; }
+    .art-callout {
+      background: rgba(164, 198, 160, 0.11); border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 18px 0;
+      font-size: 14.5px; color: var(--light);
+    }
+
+    /* LIGHTBOX FOR CHARTS */
+    #viewer {
+      position: fixed; inset: 0; z-index: 100; background: rgba(8, 15, 11, 0.96);
+      display: flex; flex-direction: column;
+    }
+    .v-top, .v-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px; }
+    .v-top { border-bottom: 1px solid var(--line); }
+    .v-foot { border-top: 1px solid var(--line); }
+    .v-stage { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .v-stage img { max-width: 95%; max-height: 95%; background: var(--linen); border-radius: 8px; transition: transform 0.15s; }
 
     /* FLOATING DOCK */
     .dock-wrap { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 40; max-width: calc(100vw - 20px); }
@@ -220,22 +248,10 @@
     .dock-btn {
       padding: 10px 17px; border-radius: 999px; border: none;
       background: transparent; color: var(--muted);
-      font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
-      transition: all 0.15s;
+      font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.15s;
     }
     .dock-btn:hover { color: var(--light); background: rgba(255,255,255,0.06); }
     .dock-btn.active { background: var(--accent); color: #0E1B14; font-weight: 700; }
-
-    /* LIGHTBOX */
-    #viewer {
-      position: fixed; inset: 0; z-index: 100; background: rgba(8, 15, 11, 0.96);
-      display: flex; flex-direction: column;
-    }
-    .v-top, .v-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px; border-color: var(--line); }
-    .v-top { border-bottom: 1px solid var(--line); }
-    .v-foot { border-top: 1px solid var(--line); }
-    .v-stage { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .v-stage img { max-width: 95%; max-height: 95%; background: var(--linen); border-radius: 8px; transition: transform 0.15s; }
 
     @media (max-width: 860px) {
       .lessons-grid, .board-split, .cut-board, .fabric-grid { grid-template-columns: 1fr; }
@@ -259,18 +275,15 @@
       <div class="top-right">
         <span id="clock" style="font-size:13px;font-weight:600;color:var(--muted);">--:--</span>
         <button class="pill-btn" onclick="toggleFS()">⛶ Tela Cheia</button>
-        <a class="pill-btn accent" href="EnlevoOS.apk" download="EnlevoOS.apk">↓ APK</a>
       </div>
     </header>
 
     <main class="stage">
-      <!-- 1. HOME: 4 INTERACTIVE VISUAL LESSONS -->
+      <!-- 1. HOME -->
       <section id="view-home" class="view">
         <div class="lesson-hero">
-          <div>
-            <h1>Aulas <em>interativas</em> para mostrar ao vivo</h1>
-            <p>Escolha um quadro didático para demonstrar passo a passo na frente das alunas</p>
-          </div>
+          <h1>Aulas <em>interativas</em> para mostrar ao vivo</h1>
+          <p>Escolha um quadro didático ou abra o caderno de estudos do ateliê</p>
         </div>
 
         <div class="lessons-grid">
@@ -284,7 +297,7 @@
             <div class="lesson-meta">
               <div class="lesson-num">Aula Interativa 01</div>
               <h2>Pontos Animados</h2>
-              <p>Veja a agulha e a linha desenhando Ponto Atrás, Haste, Cheio, Nó Francês, Caseado e Corrente em câmera lenta.</p>
+              <p>Animação contínua da agulha e do fio desenhando Ponto Atrás, Haste, Cheio, Caseado, Corrente e Nó Francês.</p>
               <div class="lesson-cta">Abrir quadro animado →</div>
             </div>
           </div>
@@ -300,7 +313,7 @@
             <div class="lesson-meta">
               <div class="lesson-num">Aula Interativa 02</div>
               <h2>Simulador da Máquina</h2>
-              <p>Arraste o controle de tensão e mostre ao vivo por que a linha embola embaixo — mais o seletor tátil de Tecido → Agulha.</p>
+              <p>Arraste o seletor de tensão e mostre ao vivo por que a linha embola embaixo + seletor tátil de Tecido → Agulha.</p>
               <div class="lesson-cta">Abrir simulador →</div>
             </div>
           </div>
@@ -315,55 +328,56 @@
             <div class="lesson-meta">
               <div class="lesson-num">Aula Interativa 03</div>
               <h2>Mesa de Corte &amp; Medidas</h2>
-              <p>Desenho proporcional do tecido com margem de costura nos 4 lados + conversor instantâneo cm ↔ polegadas.</p>
+              <p>Plano visual proporcional do tecido com margem nos 4 lados + conversor instantâneo cm ↔ polegadas.</p>
               <div class="lesson-cta">Abrir mesa de corte →</div>
             </div>
           </div>
 
-          <div class="lesson-card" onclick="go('gallery')">
+          <div class="lesson-card" onclick="go('blog')">
             <div class="lesson-art">
               <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
-                <rect x="14" y="16" width="24" height="22" rx="4" fill="#15281E"/>
-                <rect x="42" y="16" width="24" height="22" rx="4" fill="#A4C6A0"/>
-                <rect x="14" y="42" width="24" height="22" rx="4" fill="#D96B52"/>
-                <rect x="42" y="42" width="24" height="22" rx="4" fill="#315441"/>
+                <rect x="15" y="14" width="50" height="52" rx="7" fill="#15281E"/>
+                <line x1="25" y1="28" x2="55" y2="28" stroke="#A4C6A0" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="25" y1="40" x2="50" y2="40" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round"/>
+                <line x1="25" y1="50" x2="44" y2="50" stroke="#D96B52" stroke-width="3" stroke-linecap="round"/>
               </svg>
             </div>
             <div class="lesson-meta">
-              <div class="lesson-num">Acervo &amp; Vídeos</div>
-              <h2>Diagramas Reais &amp; YouTube</h2>
-              <p>54 diagramas técnicos reais (zero IA) com zoom de 2 dedos + atalhos diretos para aulas passo a passo no YouTube.</p>
-              <div class="lesson-cta">Abrir acervo visual →</div>
+              <div class="lesson-num">Material Didático</div>
+              <h2>Caderno de Estudos &amp; Blog</h2>
+              <p>Guias completos explicando leitura de moldes, tecidos, acabamentos, bordado e manutenção + 6 pranchas técnicas.</p>
+              <div class="lesson-cta">Abrir estudos do ateliê →</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. ANIMATED STITCH BOARD -->
+      <!-- 2. SMOOTH ANIMATED STITCH BOARD -->
       <section id="view-stitches" class="view hidden">
         <div id="stitchTabs" class="stitch-tabs"></div>
         <div class="board-split">
           <div class="linen-canvas">
             <div class="canvas-top">
               <strong id="stTitle">Ponto Atrás</strong>
-              <span id="stStepCounter">Passo 1 de 4</span>
+              <span id="stPhase" class="canvas-badge">Em cima do tecido</span>
             </div>
             <div class="svg-stage">
               <svg id="stitchSvg" viewBox="0 0 600 260"></svg>
             </div>
             <div class="canvas-controls">
-              <div style="display:flex;gap:8px;">
-                <button class="ctrl-dark sec" onclick="stepStitch(-1)">◀ Passo Anterior</button>
-                <button id="playBtn" class="ctrl-dark" onclick="togglePlayStitch()">▶ Animar Ponto</button>
-                <button class="ctrl-dark sec" onclick="stepStitch(1)">Próximo Passo ▶</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="playBtn" class="ctrl-dark" onclick="toggleAnim()">⏸ Pausar</button>
+                <button class="ctrl-dark sec" onclick="restartAnim()">↺ Reiniciar</button>
+                <button id="spdSlow" class="ctrl-dark sec" onclick="setSpeed(0.5)">0.5× Lento</button>
+                <button id="spdNorm" class="ctrl-dark active-spd" onclick="setSpeed(1)">1× Normal</button>
               </div>
-              <button class="ctrl-dark sec" onclick="openYoutubeStitch()">▶ Ver no YouTube</button>
+              <button class="ctrl-dark sec" onclick="openYoutubeStitch()">▶ Vídeo no YouTube</button>
             </div>
           </div>
 
           <div class="info-panel">
             <div class="step-box">
-              <div class="lbl">O que mostrar às alunas neste passo</div>
+              <div class="lbl">Movimento atual da agulha</div>
               <p id="stInstruction">...</p>
             </div>
             <div class="spec-row">
@@ -376,19 +390,18 @@
         </div>
       </section>
 
-      <!-- 3. INTERACTIVE MACHINE SIMULATOR (TENSION + FABRIC/NEEDLE) -->
+      <!-- 3. MACHINE SIMULATOR -->
       <section id="view-machine" class="view hidden">
         <div style="display:flex;gap:10px;margin-bottom:18px;">
           <button id="mTabTension" class="pill-btn active" onclick="switchMachineTab('tension')">Simulador de Tensão</button>
           <button id="mTabFabric" class="pill-btn" onclick="switchMachineTab('fabric')">Seletor Tecido → Agulha</button>
         </div>
 
-        <!-- TENSION SIMULATOR -->
         <div id="machineTension" class="board-split">
           <div class="linen-canvas">
             <div class="canvas-top">
               <strong>Tensão da Linha Superior</strong>
-              <span id="tensionVal">Nível 4,5 (Equilibrado)</span>
+              <span id="tensionVal" class="canvas-badge">Nível 4,5 (Equilibrado)</span>
             </div>
             <div class="svg-stage">
               <svg id="tensionSvg" viewBox="0 0 600 230"></svg>
@@ -408,28 +421,21 @@
               <span id="diagBadge" class="diag-badge diag-ok">PONTO PERFEITO</span>
               <h3 id="diagTitle" style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:6px;">Nó escondido no meio do tecido</h3>
             </div>
-            <div class="step-box">
-              <div class="lbl">O que acontece no tecido</div>
-              <p id="diagDesc"></p>
-            </div>
-            <div class="step-box">
-              <div class="lbl">Como corrigir na hora</div>
-              <p id="diagFix"></p>
-            </div>
-            <div style="font-size:12.5px;color:var(--muted);padding-top:4px;">
-              <strong style="color:var(--accent);">Legenda do desenho:</strong> Linha verde-escura = superior (carretel) • Linha terracota = inferior (bobina).
+            <div class="step-box"><div class="lbl">O que acontece no tecido</div><p id="diagDesc"></p></div>
+            <div class="step-box"><div class="lbl">Como corrigir na hora</div><p id="diagFix"></p></div>
+            <div style="font-size:12.5px;color:var(--muted);">
+              <strong style="color:var(--accent);">Legenda:</strong> Linha verde = superior (carretel) • Linha terracota = inferior (bobina).
             </div>
           </div>
         </div>
 
-        <!-- FABRIC -> NEEDLE SELECTOR -->
         <div id="machineFabric" class="hidden">
           <div id="fabricGrid" class="fabric-grid"></div>
           <div id="needleResult" class="needle-result"></div>
         </div>
       </section>
 
-      <!-- 4. VISUAL CUTTING TABLE & CONVERTER -->
+      <!-- 4. CUTTING TABLE -->
       <section id="view-cut" class="view hidden">
         <div class="cut-board">
           <div class="cut-visual">
@@ -441,14 +447,8 @@
           <div class="info-panel">
             <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;">Medidas &amp; Margem</h3>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-              <div>
-                <label class="field-lbl">Largura final (cm)</label>
-                <input id="cW" class="field-in" type="number" value="40" oninput="renderCutBoard()" />
-              </div>
-              <div>
-                <label class="field-lbl">Altura final (cm)</label>
-                <input id="cH" class="field-in" type="number" value="30" oninput="renderCutBoard()" />
-              </div>
+              <div><label class="field-lbl">Largura final (cm)</label><input id="cW" class="field-in" type="number" value="40" oninput="renderCutBoard()" /></div>
+              <div><label class="field-lbl">Altura final (cm)</label><input id="cH" class="field-in" type="number" value="30" oninput="renderCutBoard()" /></div>
             </div>
             <label class="field-lbl">Margem em cada lado</label>
             <div id="cutMargins" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;"></div>
@@ -466,10 +466,13 @@
         </div>
       </section>
 
-      <!-- 5. REAL GALLERY & YOUTUBE -->
-      <section id="view-gallery" class="view hidden">
-        <div id="galCats" class="stitch-tabs"></div>
-        <div id="galGrid" class="gal-grid"></div>
+      <!-- 5. CADERNO DE ESTUDOS & BLOG + 6 PRANCHAS CURADAS -->
+      <section id="view-blog" class="view hidden">
+        <div class="sec-label">Blog &amp; Guias de Estudo do Ateliê (Leitura Rápida em Aula)</div>
+        <div id="blogGrid" class="blog-grid"></div>
+
+        <div class="sec-label">Pranchas Técnicas de Consulta Rápida (Toque para Zoom)</div>
+        <div id="chartsGrid" class="charts-grid"></div>
       </section>
     </main>
 
@@ -480,12 +483,23 @@
         <button id="d-stitches" class="dock-btn" onclick="go('stitches')">Pontos Animados</button>
         <button id="d-machine" class="dock-btn" onclick="go('machine')">Simulador Máquina</button>
         <button id="d-cut" class="dock-btn" onclick="go('cut')">Mesa de Corte</button>
-        <button id="d-gallery" class="dock-btn" onclick="go('gallery')">Acervo Real</button>
+        <button id="d-blog" class="dock-btn" onclick="go('blog')">Estudos &amp; Blog</button>
       </div>
     </nav>
   </div>
 
-  <!-- LIGHTBOX -->
+  <!-- BLOG READER MODAL -->
+  <div id="articleModal" class="hidden" onclick="if(event.target===this) closeArticle()">
+    <div class="article-sheet">
+      <div class="art-head">
+        <span id="artTag" class="blog-tag" style="margin:0;">GUIA DE ESTUDO</span>
+        <button class="pill-btn" onclick="closeArticle()">✕ Fechar</button>
+      </div>
+      <div id="artBody" class="art-body"></div>
+    </div>
+  </div>
+
+  <!-- CHART LIGHTBOX -->
   <div id="viewer" class="hidden">
     <div class="v-top">
       <button class="pill-btn" onclick="closeViewer()">← Voltar</button>
@@ -503,80 +517,124 @@
 
   <script>
     // =========================================================================
-    // 1. ANIMATED STITCH DEFINITIONS (REAL STEP-BY-STEP GEOMETRY)
+    // 1. CONTINUOUS REAL-TIME SVG STITCH ANIMATOR (GLIDING NEEDLE + THREAD)
     // =========================================================================
     const STITCHES = [
       {
         id: 'atras', name: 'Ponto Atrás', needle: 'Bordado nº 7–9', threads: '2 a 3 fios',
-        use: 'Contornos firmes, letras, caules e costura manual super resistente.',
+        use: 'Contornos firmes, letras, caules e costura manual resistente.',
         tip: 'Mantenha todos os pontos do mesmo tamanho — ele imita o ponto reto da máquina.',
-        steps: [
-          { desc: 'Suba com a agulha no ponto 1 (um passo à frente do início da linha).', segs: [{x1:140,y1:130,x2:140,y2:130,dot:1}] },
-          { desc: 'Desça voltando para trás no ponto 2 (início do risco), formando o primeiro traço.', segs: [{x1:140,y1:130,x2:70,y2:130}] },
-          { desc: 'Por baixo do tecido, avance dois espaços e suba no ponto 3.', segs: [{x1:140,y1:130,x2:70,y2:130},{x1:70,y1:130,x2:210,y2:130,back:true}] },
-          { desc: 'Volte e desça exatamente no furo 1, fechando a linha contínua sem espaços!', segs: [{x1:140,y1:130,x2:70,y2:130},{x1:210,y1:130,x2:140,y2:130},{x1:280,y1:130,x2:210,y2:130},{x1:350,y1:130,x2:280,y2:130},{x1:420,y1:130,x2:350,y2:130},{x1:490,y1:130,x2:420,y2:130}] }
+        moves: [
+          { x1: 150, y1: 130, x2: 75,  y2: 130, under: false, note: 'Sobe no ponto 1 e volta para trás entrando no ponto 0 (em cima do tecido).' },
+          { x1: 75,  y1: 130, x2: 225, y2: 130, under: true,  note: 'Por baixo do tecido, avança dois espaços e sobe no ponto 2.' },
+          { x1: 225, y1: 130, x2: 150, y2: 130, under: false, note: 'Volta para trás e desce exatamente no furo 1, fechando a linha contínua!' },
+          { x1: 150, y1: 130, x2: 300, y2: 130, under: true,  note: 'Avança por baixo do tecido até o ponto 3.' },
+          { x1: 300, y1: 130, x2: 225, y2: 130, under: false, note: 'Volta no furo 2 mantendo o comprimento idêntico.' },
+          { x1: 225, y1: 130, x2: 375, y2: 130, under: true,  note: 'Passa por baixo até o ponto 4.' },
+          { x1: 375, y1: 130, x2: 300, y2: 130, under: false, note: 'Fecha entrando no furo 3.' },
+          { x1: 300, y1: 130, x2: 450, y2: 130, under: true,  note: 'Passa por baixo até o ponto 5.' },
+          { x1: 450, y1: 130, x2: 375, y2: 130, under: false, note: 'Finaliza fechando o último ponto sem deixar espaço!' }
         ]
       },
       {
         id: 'haste', name: 'Ponto Haste', needle: 'Bordado nº 7–8', threads: '2 a 3 fios',
-        use: 'Caules de flores, curvas delicadas e contornos com efeito torcido elegante.',
-        tip: 'Mantenha a linha SEMPRE para o mesmo lado (sempre para baixo) para o efeito cordão ficar uniforme.',
-        steps: [
-          { desc: 'Suba no início da curva (ponto 1) e leve a agulha um passo à frente (ponto 2).', segs: [{x1:70,y1:145,x2:160,y2:125}] },
-          { desc: 'Antes de puxar tudo, deixe a linha caída para baixo e suba no meio do ponto anterior.', segs: [{x1:70,y1:145,x2:160,y2:125},{x1:115,y1:135,x2:220,y2:112}] },
-          { desc: 'Continue avançando sempre entrando na metade do ponto anterior, acompanhando a curva.', segs: [{x1:70,y1:145,x2:160,y2:125},{x1:115,y1:135,x2:220,y2:112},{x1:170,y1:122,x2:290,y2:108},{x1:235,y1:112,x2:360,y2:118}] },
-          { desc: 'Resultado: uma linha torcida contínua, perfeita para ramos e letras cursivas.', segs: [{x1:70,y1:145,x2:160,y2:125},{x1:115,y1:135,x2:220,y2:112},{x1:170,y1:122,x2:290,y2:108},{x1:235,y1:112,x2:360,y2:118},{x1:300,y1:112,x2:430,y2:135},{x1:365,y1:122,x2:505,y2:152}] }
+        use: 'Caules de flores, curvas delicadas e contornos com efeito cordão torcido.',
+        tip: 'Mantenha a linha SEMPRE tombada para o mesmo lado (para baixo) para o torcido ficar uniforme.',
+        moves: [
+          { x1: 70,  y1: 148, x2: 170, y2: 126, under: false, note: 'Sobe no início da curva e leva a agulha um passo à frente.' },
+          { x1: 170, y1: 126, x2: 120, y2: 137, under: true,  note: 'Volta por baixo e sobe exatamente na metade do ponto anterior.' },
+          { x1: 120, y1: 137, x2: 230, y2: 112, under: false, note: 'Avança acompanhando a curva, deixando a linha sempre para baixo.' },
+          { x1: 230, y1: 112, x2: 175, y2: 124, under: true,  note: 'Sobe novamente na metade do ponto anterior.' },
+          { x1: 175, y1: 124, x2: 300, y2: 108, under: false, note: 'Cria o efeito trançado suave ao longo da curva.' },
+          { x1: 300, y1: 108, x2: 240, y2: 112, under: true,  note: 'Retorna por baixo até o meio do último ponto.' },
+          { x1: 240, y1: 112, x2: 375, y2: 120, under: false, note: 'Segue contornando a curva suavemente.' },
+          { x1: 375, y1: 120, x2: 315, y2: 114, under: true,  note: 'Sobe no meio do ponto anterior.' },
+          { x1: 315, y1: 114, x2: 465, y2: 142, under: false, note: 'Completa o ramo com acabamento de cordão contínuo!' }
         ]
       },
       {
         id: 'cheio', name: 'Ponto Cheio', needle: 'Bordado nº 5–7', threads: '2 a 3 fios',
-        use: 'Preenchimento liso e acetinado de pétalas, folhas e formas geométricas.',
-        tip: 'Estique bem o tecido no bastidor e faça primeiro um contorno em ponto atrás para a borda ficar impecável.',
-        steps: [
-          { desc: 'Comece pelo centro da pétala (linha guia) para manter o ângulo reto dos fios.', segs: [{x1:300,y1:65,x2:300,y2:195}] },
-          { desc: 'Preencha um lado colocando cada fio bem juntinho do anterior, sem sobrepor.', segs: [{x1:300,y1:65,x2:300,y2:195},{x1:282,y1:68,x2:282,y2:192},{x1:264,y1:72,x2:264,y2:188},{x1:246,y1:79,x2:246,y2:181},{x1:228,y1:90,x2:228,y2:170}] },
-          { desc: 'Agora preencha o outro lado acompanhando exatamente o contorno desenhado.', segs: [{x1:300,y1:65,x2:300,y2:195},{x1:282,y1:68,x2:282,y2:192},{x1:264,y1:72,x2:264,y2:188},{x1:246,y1:79,x2:246,y2:181},{x1:228,y1:90,x2:228,y2:170},{x1:318,y1:68,x2:318,y2:192},{x1:336,y1:72,x2:336,y2:188},{x1:354,y1:79,x2:354,y2:181},{x1:372,y1:90,x2:372,y2:170}] },
-          { desc: 'Feche as pontas acompanhando a curva: o preenchimento fica liso e brilhante como cetim!', segs: [{x1:210,y1:105,x2:210,y2:155},{x1:228,y1:90,x2:228,y2:170},{x1:246,y1:79,x2:246,y2:181},{x1:264,y1:72,x2:264,y2:188},{x1:282,y1:68,x2:282,y2:192},{x1:300,y1:65,x2:300,y2:195},{x1:318,y1:68,x2:318,y2:192},{x1:336,y1:72,x2:336,y2:188},{x1:354,y1:79,x2:354,y2:181},{x1:372,y1:90,x2:372,y2:170},{x1:390,y1:105,x2:390,y2:155}] }
+        use: 'Preenchimento liso e acetinado de pétalas, folhas e formas fechadas.',
+        tip: 'Comece sempre pelo meio da forma para manter todos os fios paralelos e bem esticados.',
+        moves: [
+          { x1: 300, y1: 66,  x2: 300, y2: 194, under: false, note: 'Linha guia central: define o ângulo reto de todo o preenchimento.' },
+          { x1: 300, y1: 194, x2: 280, y2: 68,  under: true,  note: 'Volta por baixo saindo bem coladinho à esquerda do fio central.' },
+          { x1: 280, y1: 68,  x2: 280, y2: 192, under: false, note: 'Preenche paralelo, sem deixar tecido aparecendo entre os fios.' },
+          { x1: 280, y1: 192, x2: 260, y2: 74,  under: true,  note: 'Sobe rente ao contorno superior.' },
+          { x1: 260, y1: 74,  x2: 260, y2: 186, under: false, note: 'Acompanha a curvatura natural da pétala.' },
+          { x1: 260, y1: 186, x2: 240, y2: 84,  under: true,  note: 'Continua acompanhando a borda.' },
+          { x1: 240, y1: 84,  x2: 240, y2: 176, under: false, note: 'Fecha o lado esquerdo com fios lisos e paralelos.' },
+          { x1: 240, y1: 176, x2: 320, y2: 68,  under: true,  note: 'Agora passa para o lado direito a partir do centro.' },
+          { x1: 320, y1: 68,  x2: 320, y2: 192, under: false, note: 'Preenche o lado direito com a mesma tensão uniforme.' },
+          { x1: 320, y1: 192, x2: 340, y2: 74,  under: true,  note: 'Sobe rente ao risco superior.' },
+          { x1: 340, y1: 74,  x2: 340, y2: 186, under: false, note: 'Puxa suave sem enrugar o tecido no bastidor.' },
+          { x1: 340, y1: 186, x2: 360, y2: 84,  under: true,  note: 'Último fio do contorno direito.' },
+          { x1: 360, y1: 84,  x2: 360, y2: 176, under: false, note: 'Preenchimento acetinado perfeito!' }
         ]
       },
       {
         id: 'caseado', name: 'Ponto Caseado', needle: 'Bordado nº 5–7', threads: '3 a 6 fios',
-        use: 'Acabamento em feltro, bordas de pano, apliques e casas de botão.',
-        tip: 'O segredo está em deixar a linha SEMPRE passando por trás da ponta da agulha antes de puxar.',
-        steps: [
-          { desc: 'Suba na borda inferior (ponto 1) e entre um pouco acima à direita (ponto 2).', segs: [{x1:80,y1:175,x2:140,y2:95}] },
-          { desc: 'Desça reto até a borda inferior (ponto 3), passando a ponta da agulha POR CIMA da laçada da linha.', segs: [{x1:80,y1:175,x2:140,y2:175},{x1:140,y1:95,x2:140,y2:175}] },
-          { desc: 'Puxe suavemente até travar o "L" na borda do tecido.', segs: [{x1:80,y1:175,x2:220,y2:175},{x1:140,y1:95,x2:140,y2:175},{x1:220,y1:95,x2:220,y2:175}] },
-          { desc: 'Repita mantendo altura e distância iguais — forma uma borda super limpa que não desfia!', segs: [{x1:80,y1:175,x2:500,y2:175},{x1:140,y1:95,x2:140,y2:175},{x1:220,y1:95,x2:220,y2:175},{x1:300,y1:95,x2:300,y2:175},{x1:380,y1:95,x2:380,y2:175},{x1:460,y1:95,x2:460,y2:175}] }
+        use: 'Acabamento em feltro, bordas de panos, apliques e casas de botão.',
+        tip: 'Deixe a linha sempre passando POR TRÁS da ponta da agulha ao puxar para travar o "L".',
+        moves: [
+          { x1: 85,  y1: 175, x2: 155, y2: 175, under: false, note: 'Base na borda do tecido: mantém a linha de laçada na horizontal.' },
+          { x1: 155, y1: 175, x2: 155, y2: 95,  under: true,  note: 'Entra por cima na altura desejada do caseado.' },
+          { x1: 155, y1: 95,  x2: 155, y2: 175, under: false, note: 'Desce reto prendendo a laçada na borda — primeiro "L" travado!' },
+          { x1: 155, y1: 175, x2: 235, y2: 175, under: false, note: 'Estica a borda horizontal até o próximo ponto.' },
+          { x1: 235, y1: 175, x2: 235, y2: 95,  under: true,  note: 'Posiciona a agulha na mesma altura.' },
+          { x1: 235, y1: 95,  x2: 235, y2: 175, under: false, note: 'Trava o segundo "L" com espaçamento regular.' },
+          { x1: 235, y1: 175, x2: 315, y2: 175, under: false, note: 'Avança pela borda do feltro/tecido.' },
+          { x1: 315, y1: 175, x2: 315, y2: 95,  under: true,  note: 'Mantém altura constante.' },
+          { x1: 315, y1: 95,  x2: 315, y2: 175, under: false, note: 'Terceiro "L" travado.' },
+          { x1: 315, y1: 175, x2: 395, y2: 175, under: false, note: 'Continua pela borda.' },
+          { x1: 395, y1: 175, x2: 395, y2: 95,  under: true,  note: 'Quarta altura alinhada.' },
+          { x1: 395, y1: 95,  x2: 395, y2: 175, under: false, note: 'Borda limpa que impede o tecido de desfiar!' }
         ]
       },
       {
         id: 'corrente', name: 'Ponto Corrente', needle: 'Bordado nº 6–8', threads: '2 a 4 fios',
-        use: 'Linhas decorativas mais encorpadas, preenchimento de flores e lettering.',
-        tip: 'Não aperte demais a laçada ao puxar a linha, senão o elo perde o formato de gotinha.',
-        steps: [
-          { desc: 'Suba no ponto 1 e desça no MESMO furo, deixando uma pequena argola solta por cima.', segs: [{loop:true,x:90,y:130,w:70}] },
-          { desc: 'Suba um passo à frente prendendo a argola por dentro e puxe delicadamente.', segs: [{loop:true,x:90,y:130,w:70},{loop:true,x:165,y:130,w:70}] },
-          { desc: 'Entre novamente dentro do elo que acabou de formar para puxar o próximo elo.', segs: [{loop:true,x:90,y:130,w:70},{loop:true,x:165,y:130,w:70},{loop:true,x:240,y:130,w:70},{loop:true,x:315,y:130,w:70}] },
-          { desc: 'No final, faça um pontinho minúsculo por fora do último elo para travar a corrente!', segs: [{loop:true,x:90,y:130,w:70},{loop:true,x:165,y:130,w:70},{loop:true,x:240,y:130,w:70},{loop:true,x:315,y:130,w:70},{loop:true,x:390,y:130,w:70},{x1:462,y1:130,x2:482,y2:130}] }
+        use: 'Linhas encorpadas, preenchimento de flores e letras cursivas.',
+        tip: 'Não aperte demais a laçada ao puxar a agulha para manter o formato de gotinha.',
+        moves: [
+          { x1: 85,  y1: 130, x2: 165, y2: 108, under: false, note: 'Sobe no furo 1, desce no mesmo furo formando a metade superior da argola.' },
+          { x1: 165, y1: 108, x2: 85,  y2: 130, under: false, note: 'Fecha a base da primeira argola — a agulha sobe prendendo por dentro!' },
+          { x1: 85,  y1: 130, x2: 165, y2: 130, under: true,  note: 'Sobe à frente travando o primeiro elo.' },
+          { x1: 165, y1: 130, x2: 245, y2: 108, under: false, note: 'Abre o segundo elo saindo de dentro do primeiro.' },
+          { x1: 245, y1: 108, x2: 165, y2: 130, under: false, note: 'Contorna a gotinha sem apertar demais.' },
+          { x1: 165, y1: 130, x2: 245, y2: 130, under: true,  note: 'Trava o segundo elo por dentro.' },
+          { x1: 245, y1: 130, x2: 325, y2: 108, under: false, note: 'Abre o terceiro elo da corrente.' },
+          { x1: 325, y1: 108, x2: 245, y2: 130, under: false, note: 'Fecha o terceiro elo uniforme.' },
+          { x1: 245, y1: 130, x2: 325, y2: 130, under: true,  note: 'Trava o terceiro elo.' },
+          { x1: 325, y1: 130, x2: 405, y2: 108, under: false, note: 'Quarto elo da corrente.' },
+          { x1: 405, y1: 108, x2: 325, y2: 130, under: false, note: 'Finaliza com um pontinho curto por fora para travar!' }
         ]
       },
       {
         id: 'frances', name: 'Nó Francês', needle: 'Bordado nº 5 ou Milliner', threads: '3 a 6 fios',
-        use: 'Miolo de flores, lavandas, olhinhos e preenchimentos com relevo e textura.',
-        tip: 'NUNCA desça exatamente no mesmo furo de saída — entre 1 fiozinho ao lado para o nó não atravessar o tecido.',
-        steps: [
-          { desc: 'Suba com a agulha no ponto desejado e segure a linha esticada com a outra mão.', segs: [{knot:1,x:180,y:130}] },
-          { desc: 'Enrole a linha 2 vezes ao redor da agulha (1 volta = nó delicado; 2 voltas = nó cheinho).', segs: [{knot:2,x:180,y:130}] },
-          { desc: 'Espete a agulha bem pertinho do furo inicial, mantendo a linha firme enquanto puxa por baixo.', segs: [{knot:3,x:180,y:130},{knot:3,x:270,y:115}] },
-          { desc: 'Agrupe vários nós juntinhos para criar miolos de flores e texturas incríveis!', segs: [{knot:3,x:180,y:130},{knot:3,x:235,y:105},{knot:3,x:285,y:135},{knot:3,x:245,y:160},{knot:3,x:340,y:115},{knot:3,x:385,y:145},{knot:3,x:330,y:168}] }
+        use: 'Miolo de flores, lavandas e texturas em relevo.',
+        tip: 'NUNCA entre no mesmo furo de saída — espete 1 fio ao lado para o nó não passar pro avesso.',
+        moves: [
+          { x1: 160, y1: 130, x2: 185, y2: 112, under: false, note: 'Sobe no tecido, enrola a linha 2x na agulha e espete 1 fio ao lado.' },
+          { x1: 185, y1: 112, x2: 165, y2: 132, under: false, note: 'Puxa firme para baixo: primeiro nó bolinha pronto!', knot: true },
+          { x1: 165, y1: 132, x2: 235, y2: 106, under: true,  note: 'Passa por baixo até o próximo ponto do miolo.' },
+          { x1: 235, y1: 106, x2: 242, y2: 112, under: false, note: 'Enrola 2x na agulha e puxa firme: segundo nó!', knot: true },
+          { x1: 242, y1: 112, x2: 295, y2: 138, under: true,  note: 'Avança por baixo para formar o agrupamento.' },
+          { x1: 295, y1: 138, x2: 302, y2: 142, under: false, note: 'Terceiro nó em relevo!', knot: true },
+          { x1: 302, y1: 142, x2: 245, y2: 164, under: true,  note: 'Preenche o espaço de baixo.' },
+          { x1: 245, y1: 164, x2: 252, y2: 168, under: false, note: 'Quarto nó agrupado!', knot: true },
+          { x1: 252, y1: 168, x2: 355, y2: 118, under: true,  note: 'Segue formando a textura floral.' },
+          { x1: 355, y1: 118, x2: 362, y2: 122, under: false, note: 'Quinto nó — quanto mais juntinhos, mais bonito fica!', knot: true }
         ]
       }
     ];
 
     let curStitchIdx = 0;
-    let curStepIdx = 0;
-    let playTimer = null;
+    let animRunning = true;
+    let animSpeed = 1.0;
+    let moveIdx = 0;
+    let moveProg = 0; // 0..1
+    let lastTs = 0;
+    let rafId = null;
 
     function initStitches() {
       const tabs = document.getElementById('stitchTabs');
@@ -585,82 +643,121 @@
         const b = document.createElement('button');
         b.className = 'pill-btn' + (i === curStitchIdx ? ' active' : '');
         b.textContent = s.name;
-        b.onclick = () => { stopPlay(); curStitchIdx = i; curStepIdx = 0; initStitches(); renderStitch(); };
+        b.onclick = () => { curStitchIdx = i; moveIdx = 0; moveProg = 0; initStitches(); };
         tabs.appendChild(b);
       });
-      renderStitch();
-    }
-
-    function renderStitch() {
       const s = STITCHES[curStitchIdx];
-      const st = s.steps[curStepIdx];
       document.getElementById('stTitle').textContent = s.name;
-      document.getElementById('stStepCounter').textContent = `Passo ${curStepIdx + 1} de ${s.steps.length}`;
-      document.getElementById('stInstruction').textContent = st.desc;
       document.getElementById('stNeedle').textContent = s.needle;
       document.getElementById('stThreads').textContent = s.threads;
       document.getElementById('stUse').textContent = s.use;
       document.getElementById('stTip').textContent = s.tip;
-
-      const svg = document.getElementById('stitchSvg');
-      let html = `
-        <defs>
-          <pattern id="weave" width="16" height="16" patternUnits="userSpaceOnUse">
-            <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E5DEC9" stroke-width="1"/>
-          </pattern>
-        </defs>
-        <rect x="20" y="20" width="560" height="220" rx="14" fill="url(#weave)" stroke="#DDD5C5" stroke-width="1.5"/>
-        <line x1="60" y1="130" x2="540" y2="130" stroke="#CFC6B4" stroke-width="1.5" stroke-dasharray="6 6"/>
-      `;
-      st.segs.forEach((seg, idx) => {
-        if (seg.knot) {
-          if (seg.knot === 1) {
-            html += `<circle cx="${seg.x}" cy="${seg.y}" r="7" fill="#15281E"/><line x1="${seg.x}" y1="${seg.y}" x2="${seg.x+65}" y2="${seg.y-40}" stroke="#D96B52" stroke-width="5" stroke-linecap="round"/>`;
-          } else if (seg.knot === 2) {
-            html += `<circle cx="${seg.x}" cy="${seg.y}" r="14" fill="none" stroke="#D96B52" stroke-width="5"/><circle cx="${seg.x}" cy="${seg.y}" r="7" fill="none" stroke="#B64D36" stroke-width="4"/><line x1="${seg.x-25}" y1="${seg.y+25}" x2="${seg.x+35}" y2="${seg.y-35}" stroke="#6B7570" stroke-width="4" stroke-linecap="round"/>`;
-          } else {
-            html += `<circle cx="${seg.x}" cy="${seg.y}" r="14" fill="#D96B52" stroke="#9E3F2B" stroke-width="2.5"/><circle cx="${seg.x-3}" cy="${seg.y-3}" r="5" fill="#F09883" opacity="0.65"/>`;
-          }
-        } else if (seg.loop) {
-          html += `<ellipse cx="${seg.x + seg.w/2}" cy="${seg.y}" rx="${seg.w/2}" ry="16" fill="none" stroke="#D96B52" stroke-width="6"/><circle cx="${seg.x}" cy="${seg.y}" r="4.5" fill="#15281E"/>`;
-        } else if (seg.back) {
-          html += `<path d="M ${seg.x1} ${seg.y1} Q ${(seg.x1+seg.x2)/2} ${seg.y1+42} ${seg.x2} ${seg.y2}" fill="none" stroke="#7D8C83" stroke-width="3.5" stroke-dasharray="6 5"/>`;
-          html += `<circle cx="${seg.x2}" cy="${seg.y2}" r="6" fill="#15281E"/>`;
-        } else {
-          html += `<line x1="${seg.x1}" y1="${seg.y1}" x2="${seg.x2}" y2="${seg.y2}" stroke="#D96B52" stroke-width="7" stroke-linecap="round"/>`;
-          html += `<circle cx="${seg.x1}" cy="${seg.y1}" r="4.5" fill="#15281E"/><circle cx="${seg.x2}" cy="${seg.y2}" r="4.5" fill="#15281E"/>`;
-        }
-      });
-      svg.innerHTML = html;
+      drawAnimFrame();
     }
 
-    function stepStitch(d) {
-      stopPlay();
-      const max = STITCHES[curStitchIdx].steps.length;
-      curStepIdx = (curStepIdx + d + max) % max;
-      renderStitch();
+    function setSpeed(spd) {
+      animSpeed = spd;
+      document.getElementById('spdSlow').className = 'ctrl-dark ' + (spd < 1 ? 'active-spd' : 'sec');
+      document.getElementById('spdNorm').className = 'ctrl-dark ' + (spd >= 1 ? 'active-spd' : 'sec');
     }
-    function togglePlayStitch() {
-      if (playTimer) { stopPlay(); return; }
+    function toggleAnim() {
+      animRunning = !animRunning;
+      document.getElementById('playBtn').textContent = animRunning ? '⏸ Pausar' : '▶ Animar';
+      if (animRunning) { lastTs = performance.now(); loopAnim(lastTs); }
+    }
+    function restartAnim() {
+      moveIdx = 0; moveProg = 0; animRunning = true;
       document.getElementById('playBtn').textContent = '⏸ Pausar';
-      playTimer = setInterval(() => {
-        const max = STITCHES[curStitchIdx].steps.length;
-        curStepIdx = (curStepIdx + 1) % max;
-        renderStitch();
-      }, 1600);
-    }
-    function stopPlay() {
-      if (playTimer) { clearInterval(playTimer); playTimer = null; }
-      const b = document.getElementById('playBtn');
-      if (b) b.textContent = '▶ Animar Ponto';
+      drawAnimFrame();
     }
     function openYoutubeStitch() {
-      const name = STITCHES[curStitchIdx].name;
-      window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(name + ' bordado passo a passo'), '_blank');
+      window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(STITCHES[curStitchIdx].name + ' bordado passo a passo'), '_blank');
+    }
+
+    function loopAnim(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (animRunning && !document.getElementById('view-stitches').classList.contains('hidden')) {
+        const s = STITCHES[curStitchIdx];
+        moveProg += dt * 0.85 * animSpeed;
+        if (moveProg >= 1) {
+          moveProg = 0;
+          moveIdx++;
+          if (moveIdx >= s.moves.length) {
+            moveIdx = 0;
+          }
+        }
+        drawAnimFrame();
+      }
+      rafId = requestAnimationFrame(loopAnim);
+    }
+
+    function drawAnimFrame() {
+      const s = STITCHES[curStitchIdx];
+      const cur = s.moves[moveIdx];
+      document.getElementById('stInstruction').textContent = cur.note;
+      const phaseEl = document.getElementById('stPhase');
+      phaseEl.textContent = cur.under ? 'Agulha por baixo do tecido (avesso)' : 'Agulha por cima do tecido (direito)';
+      phaseEl.style.background = cur.under ? '#D5CEC0' : '#A4C6A0';
+
+      let html = `
+        <defs>
+          <pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#E5DEC9" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect x="20" y="18" width="560" height="224" rx="14" fill="url(#weave)" stroke="#DDD5C5" stroke-width="1.5"/>
+        <line x1="55" y1="130" x2="545" y2="130" stroke="#D1C8B6" stroke-width="1.5" stroke-dasharray="6 6"/>
+      `;
+
+      // Completed strokes
+      for (let i = 0; i < moveIdx; i++) {
+        const m = s.moves[i];
+        if (m.under) {
+          html += `<path d="M ${m.x1} ${m.y1} Q ${(m.x1+m.x2)/2} ${(m.y1+m.y2)/2 + 28} ${m.x2} ${m.y2}" fill="none" stroke="#9EA79E" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.6"/>`;
+        } else if (m.knot) {
+          html += `<circle cx="${m.x2}" cy="${m.y2}" r="13" fill="#D96B52" stroke="#9B3E2B" stroke-width="2.5"/><circle cx="${m.x2-3}" cy="${m.y2-3}" r="4.5" fill="#F2A492" opacity="0.7"/>`;
+        } else {
+          html += `<line x1="${m.x1}" y1="${m.y1}" x2="${m.x2}" y2="${m.y2}" stroke="#D96B52" stroke-width="7.5" stroke-linecap="round"/>`;
+          html += `<circle cx="${m.x1}" cy="${m.y1}" r="3.5" fill="#15281E"/><circle cx="${m.x2}" cy="${m.y2}" r="3.5" fill="#15281E"/>`;
+        }
+      }
+
+      // Active animated stroke (smooth interpolation)
+      const ease = moveProg < 0.5 ? 2*moveProg*moveProg : 1 - Math.pow(-2*moveProg + 2, 2)/2;
+      const cx = cur.x1 + (cur.x2 - cur.x1) * ease;
+      const cy = cur.y1 + (cur.y2 - cur.y1) * ease;
+
+      if (cur.under) {
+        html += `<line x1="${cur.x1}" y1="${cur.y1}" x2="${cx}" y2="${cy}" stroke="#7B877E" stroke-width="3.5" stroke-dasharray="6 5"/>`;
+      } else if (cur.knot) {
+        const r = 4 + ease * 10;
+        html += `<circle cx="${cur.x2}" cy="${cur.y2}" r="${r}" fill="#D96B52" stroke="#9B3E2B" stroke-width="2"/>`;
+      } else {
+        html += `<line x1="${cur.x1}" y1="${cur.y1}" x2="${cx}" y2="${cy}" stroke="#D96B52" stroke-width="7.5" stroke-linecap="round"/>`;
+      }
+
+      // Pulsing target hole
+      const pulse = 7 + Math.sin(moveProg * Math.PI) * 5;
+      html += `<circle cx="${cur.x2}" cy="${cur.y2}" r="${pulse}" fill="none" stroke="#15281E" stroke-width="2" opacity="0.55"/>`;
+      html += `<circle cx="${cur.x2}" cy="${cur.y2}" r="4.5" fill="#15281E"/>`;
+
+      // Gliding realistic silver sewing needle!
+      const ang = Math.atan2(cur.y2 - cur.y1, cur.x2 - cur.x1) * 180 / Math.PI;
+      const nOp = cur.under ? 0.42 : 0.96;
+      html += `
+        <g transform="translate(${cx}, ${cy}) rotate(${ang})" opacity="${nOp}">
+          <polygon points="8,0 -36,-3.5 -36,3.5" fill="#63706A" stroke="#2D3833" stroke-width="1"/>
+          <ellipse cx="-29" cy="0" rx="4.5" ry="1.4" fill="#F4EFE6"/>
+        </g>
+      `;
+
+      document.getElementById('stitchSvg').innerHTML = html;
     }
 
     // =========================================================================
-    // 2. LIVE MACHINE TENSION SIMULATOR + FABRIC SELECTOR
+    // 2. MACHINE SIMULATOR (TENSION + FABRIC)
     // =========================================================================
     function switchMachineTab(t) {
       document.getElementById('mTabTension').classList.toggle('active', t === 'tension');
@@ -676,41 +773,36 @@
       const desc  = document.getElementById('diagDesc');
       const fix   = document.getElementById('diagFix');
       const lbl   = document.getElementById('tensionVal');
-
-      // Knot Y position: 115 is exact middle of fabric (95..135)
       let knotY = 115;
       if (v < 3.5) {
         knotY = 148 + (3.5 - v) * 8;
         lbl.textContent = `Nível ${v} (Frouxa)`;
         badge.className = 'diag-badge diag-bad'; badge.textContent = 'TENSÃO MUITO FROUXA';
         title.textContent = 'Linha de cima embolando EMBAIXO';
-        desc.textContent = 'A linha superior (verde) está passando solta demais e sendo puxada para o avesso do tecido, formando laçadas soltas embaixo.';
-        fix.textContent = 'Levante o pé calcador, repasse a linha superior garantindo que ela entre nos discos de tensão e aumente o seletor para 4 ou 5.';
+        desc.textContent = 'A linha superior (verde) está solta demais e sendo puxada para o avesso, formando laçadas emboladas embaixo do tecido.';
+        fix.textContent = 'Levante o pé calcador, repasse a linha superior nos discos de tensão e aumente o seletor para 4 ou 5.';
       } else if (v > 5.5) {
         knotY = 82 - (v - 5.5) * 6;
         lbl.textContent = `Nível ${v} (Apertada)`;
         badge.className = 'diag-badge diag-warn'; badge.textContent = 'TENSÃO MUITO APERTADA';
         title.textContent = 'Linha da bobina aparecendo EM CIMA';
-        desc.textContent = 'A linha superior (verde) está puxando forte demais, trazendo a linha da bobina (terracota) para o direito do tecido e franzindo a costura.';
-        fix.textContent = 'Gire o seletor de tensão para baixo (entre 4 e 5) e faça um teste de 10 cm em um retalho do mesmo tecido.';
+        desc.textContent = 'A linha superior (verde) puxa forte demais, trazendo a linha da bobina (terracota) para cima e franzindo o tecido.';
+        fix.textContent = 'Reduza o seletor de tensão para 4 ou 5 e teste 10 cm em um retalho do mesmo tecido.';
       } else {
         knotY = 115;
         lbl.textContent = `Nível ${v} (Equilibrado)`;
         badge.className = 'diag-badge diag-ok'; badge.textContent = 'PONTO PERFEITO';
         title.textContent = 'Nó escondido no meio do tecido';
-        desc.textContent = 'As duas linhas se encontram exatamente entre as camadas do tecido. O ponto fica idêntico no direito e no avesso, sem repuxar.';
-        fix.textContent = 'Regulagem ideal! Mantenha entre 4 e 5 para a maioria dos tecidos planos (tricoline, algodão cru e linho).';
+        desc.textContent = 'As duas linhas se travam exatamente entre as camadas do tecido. Ponto limpo e idêntico no direito e no avesso.';
+        fix.textContent = 'Regulagem ideal! Mantenha entre 4 e 5 para tricoline, algodão cru e linho.';
       }
-
-      const svg = document.getElementById('tensionSvg');
       let topPath = 'M 40 92 ', botPath = 'M 40 138 ';
       for (let x = 90; x <= 510; x += 84) {
         topPath += `L ${x-20} 92 Q ${x} ${knotY+14} ${x+20} 92 `;
         botPath += `L ${x-20} 138 Q ${x} ${knotY-14} ${x+20} 138 `;
       }
       topPath += 'L 560 92'; botPath += 'L 560 138';
-
-      svg.innerHTML = `
+      document.getElementById('tensionSvg').innerHTML = `
         <text x="40" y="50" fill="#4A5D52" font-size="13" font-weight="700">LADO DIREITO (CIMA)</text>
         <text x="40" y="205" fill="#4A5D52" font-size="13" font-weight="700">LADO AVESSO (EMBAIXO)</text>
         <rect x="30" y="92" width="540" height="46" rx="8" fill="#E3DAC8" stroke="#C9BFA9" stroke-width="1.5"/>
@@ -725,11 +817,10 @@
       { name: 'Tricoline & Algodão Cru', sub: 'Costura criativa e patchwork', needle: '80/12', tip: 'Universal Padrão', thread: 'Linha reta comum (120)', note: 'É a agulha coringa da sala de aula! Ponto reto de 2,5 a 3 mm.' },
       { name: 'Linho & Sarja Leve', sub: 'Peças estruturadas médias', needle: '90/14', tip: 'Universal Média', thread: 'Linha reta 120 ou pesponto fino', note: 'Passe bem a ferro abrindo as costuras para acabamento impecável.' },
       { name: 'Malha, Jersey & Suplex', sub: 'Tecidos com elasticidade', needle: '75/11 ou 90/14', tip: 'Ponta Bola (Jersey)', thread: '100% Poliéster (elástica)', note: 'A ponta arredondada afasta os fios da malha sem furar nem pular pontos!' },
-      { name: 'Jeans, Brim & Lona', sub: 'Tecidos grossos e bolsas', needle: '100/16 ou 110/18', tip: 'Jeans / Denim', thread: 'Linha grossa / pesponto (30–50)', note: 'Diminua a velocidade ao passar por cima de costuras grossas dobradas.' },
+      { name: 'Jeans, Brim & Lona', sub: 'Tecidos grossos e bolsas', needle: '100/16 ou 110/18', tip: 'Jeans / Denim', thread: 'Linha grossa / pesponto (30–50)', note: 'Reduza a velocidade ao passar sobre costuras grossas dobradas.' },
       { name: 'Couro Sintético & Vinil', sub: 'Montana, plástico cristal', needle: '90/14 ou 100/16', tip: 'Ponta Cortante', thread: 'Nylon ou poliéster resistente', note: 'Use calcador de teflon (ou fita crepe embaixo do calcador) para deslizar.' }
     ];
     let selFabric = 1;
-
     function initFabrics() {
       const g = document.getElementById('fabricGrid');
       g.innerHTML = '';
@@ -753,11 +844,10 @@
     }
 
     // =========================================================================
-    // 3. VISUAL CUTTING TABLE & CONVERTER
+    // 3. CUTTING BOARD & CONVERTER
     // =========================================================================
     const MARGINS = [0.7, 1.0, 1.5, 2.0, 3.0];
     let curMargin = 1.0;
-
     function initCutBoard() {
       const row = document.getElementById('cutMargins');
       row.innerHTML = '';
@@ -770,29 +860,23 @@
       });
       renderCutBoard();
     }
-
     function renderCutBoard() {
       const w = parseFloat(document.getElementById('cW').value) || 0;
       const h = parseFloat(document.getElementById('cH').value) || 0;
-      const cw = w + curMargin * 2;
-      const ch = h + curMargin * 2;
+      const cw = w + curMargin * 2, ch = h + curMargin * 2;
       document.getElementById('cutSummary').textContent = `Cortar tecido com ${cw.toFixed(1)} cm × ${ch.toFixed(1)} cm (+${curMargin.toFixed(1)} cm cada lado)`;
-
-      const maxW = 340, maxH = 190;
-      const ratio = Math.min(maxW / Math.max(cw, 1), maxH / Math.max(ch, 1));
+      const ratio = Math.min(340 / Math.max(cw, 1), 190 / Math.max(ch, 1));
       const rw = Math.max(80, cw * ratio), rh = Math.max(60, ch * ratio);
       const ox = (460 - rw) / 2, oy = (280 - rh) / 2;
       const pad = Math.min(28, Math.max(10, curMargin * ratio * 1.4));
-
       document.getElementById('cutSvg').innerHTML = `
         <rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" rx="6" fill="#E6DFD2" stroke="#15281E" stroke-width="2.5"/>
         <rect x="${ox+pad}" y="${oy+pad}" width="${rw-pad*2}" height="${rh-pad*2}" rx="3" fill="#FAF7F1" stroke="#D96B52" stroke-width="2" stroke-dasharray="6 4"/>
         <text x="230" y="${oy-10}" text-anchor="middle" fill="#15281E" font-size="14" font-weight="700">Corte: ${cw.toFixed(1)} cm</text>
         <text x="230" y="${oy+rh/2+5}" text-anchor="middle" fill="#D96B52" font-size="14" font-weight="700">Peça final: ${w} × ${h} cm</text>
-        <text x="230" y="${oy+rh+20}" text-anchor="middle" fill="#4A5D52" font-size="12.5" font-weight="600">Linha tracejada = costura (margem ${curMargin.toFixed(1)} cm)</text>
+        <text x="230" y="${oy+rh+20}" text-anchor="middle" fill="#4A5D52" font-size="12.5" font-weight="600">Tracejado = costura (margem ${curMargin.toFixed(1)} cm)</text>
       `;
     }
-
     function initQuickConv() {
       const cmEl = document.getElementById('qCm'), inEl = document.getElementById('qIn'), res = document.getElementById('qConvRes');
       const to8 = (inc) => {
@@ -815,58 +899,161 @@
     }
 
     // =========================================================================
-    // 4. REAL GALLERY (54 WIKIMEDIA NON-AI DIAGRAMS + CHARTS)
+    // 4. CURATED PORTUGUESE STUDY BLOG + 6 PRACTICAL CHARTS (ZERO JUNK!)
     // =========================================================================
-    let catalog = [], galCat = 'Todos', vList = [], vIdx = 0, vScale = 1;
+    const ARTICLES = [
+      {
+        tag: 'MODELAGEM & CORTE', read: '3 min',
+        title: 'Como Ler um Molde de Costura Sem Erro',
+        summary: 'Entenda de uma vez o sentido do fio do tecido, dobras, piques de encaixe e quando a margem já está incluída.',
+        html: `
+          <h2>Como Ler um Molde de Costura Sem Erro</h2>
+          <p class="lead">Antes de encostar a tesoura no tecido, entender os 4 símbolos universais de um molde evita que a peça entorte no corpo depois de lavada.</p>
+          <h4>1. Seta do Fio do Tecido (Urdume)</h4>
+          <p>Aquela seta comprida desenhada no meio do molde deve ficar <strong>100% paralela à ourela</strong> (a borda acabada de fábrica do tecido). Meça com a fita métrica da ponta de cima e da ponta de baixo da seta até a ourela — as duas medidas precisam ser idênticas.</p>
+          <h4>2. Símbolo de "Dobra do Tecido"</h4>
+          <p>Quando o molde indica <em>"Dobra"</em>, encoste aquela lateral exatamente na dobra do tecido. Ao cortar e abrir, a peça sai inteira e perfeitamente simétrica (muito comum em frentes de blusas e golas).</p>
+          <h4>3. Piques de Encaixe</h4>
+          <p>Pequenos tracinhos na borda do molde servem para alinhar uma parte na outra (por exemplo, o ombro da manga com a cava). Faça um piquezinho de no máximo <strong>3 mm</strong> com a ponta da tesoura.</p>
+          <div class="art-callout"><strong>Regra de ouro:</strong> Sempre confirme se o molde já inclui margem de costura (geralmente 1 cm a 1,5 cm). Se não incluir, adicione antes de cortar usando a nossa <em>Mesa de Corte</em>!</div>
+        `
+      },
+      {
+        tag: 'TECIDOS', read: '3 min',
+        title: 'Tecido Plano vs. Malha: O Que Muda na Aula',
+        summary: 'Por que a malha pula pontos na máquina comum, como testar elasticidade e por que molhar o tecido antes de cortar.',
+        html: `
+          <h2>Tecido Plano vs. Malha: O Que Muda na Aula</h2>
+          <p class="lead">Saber diferenciar tecido plano de malha define a agulha, o ponto da máquina e até o caimento final da roupa.</p>
+          <h4>Tecido Plano (Tricoline, Linho, Algodão Cru, Jeans)</h4>
+          <ul>
+            <li>É feito de fios cruzados em 90° (urdume e trama) — quase não estica.</li>
+            <li>Usa <strong>agulha Universal</strong> (80/12 ou 90/14) e ponto reto comum.</li>
+            <li>Desfia nas bordas, então precisa de acabamento (zigue-zague, overloque ou costura francesa).</li>
+          </ul>
+          <h4>Malha (Jersey, Viscolycra, Ribana, Moletom)</h4>
+          <ul>
+            <li>É feita de laçadas entrelaçadas (como um tricô bem fino) — estica bastante.</li>
+            <li>Exige <strong>agulha Ponta Bola (Jersey)</strong> para não furar os fios nem pular pontos.</li>
+            <li>Se costurar com ponto reto comum sem elástico, a costura arrebenta ao vestir: use <strong>zigue-zague bem estreito</strong> ou ponto elástico da máquina.</li>
+          </ul>
+          <div class="art-callout"><strong>Dica contra encolhimento:</strong> Tecidos 100% algodão, linho e viscose podem encolher até 8% na primeira lavagem. Sempre deixe de molho e seque à sombra <em>antes</em> de cortar o molde!</div>
+        `
+      },
+      {
+        tag: 'ACABAMENTO', read: '4 min',
+        title: 'Acabamentos que Deixam a Peça Profissional',
+        summary: 'Costura francesa, bainha de lenço, piques em curvas e o segredo que separa costura caseira de alfaiataria.',
+        html: `
+          <h2>Acabamentos que Deixam a Peça Profissional</h2>
+          <p class="lead">O que faz uma peça artesanal parecer comprada em ateliê de alto padrão não é a máquina cara — é o acabamento interno e o ferro de passar.</p>
+          <h4>1. Costura Francesa (avesso impecável sem overloque)</h4>
+          <p>Perfeita para tecidos leves (voal, seda, tricoline fina). Costure primeiro <strong>avesso com avesso</strong> com 0,5 cm, apare o excesso, desvire (direito com direito), passe a ferro e costure novamente a 1 cm. A borda desfiada fica 100% escondida dentro do túnel!</p>
+          <h4>2. Piques em Decotes e Curvas</h4>
+          <p>Em qualquer curva côncava (decote, cava, gola), faça pequenos piques triangulares na margem de costura antes de desvirar — chegando perto da linha sem cortá-la. Isso elimina todo o repuxado.</p>
+          <h4>3. A Regra do Ferro a Cada Etapa</h4>
+          <p>Nunca deixe para passar a peça só no final! Passe cada costura assim que sair da máquina (primeiro assentando a linha, depois abrindo a margem). O tecido obedece muito melhor na etapa seguinte.</p>
+        `
+      },
+      {
+        tag: 'BORDADO LIVRE', read: '3 min',
+        title: 'Bordado Livre do Zero: Bastidor, Risco e Avesso Limpo',
+        summary: 'Como esticar o tecido como tambor, transferir riscos sem manchar e começar/arrematar sem nós grosseiros atrás.',
+        html: `
+          <h2>Bordado Livre do Zero: Bastidor, Risco e Avesso Limpo</h2>
+          <p class="lead">Três cuidados simples nos primeiros 5 minutos deixam qualquer bordado livre nivelado, firme e sem enrugar o tecido.</p>
+          <h4>1. Tensão de Tambor no Bastidor</h4>
+          <p>Aperte o parafuso do bastidor e dê puxadinhas suaves nas bordas do tecido ao redor de todo o círculo. Quando você bater o dedo de leve, o tecido deve soar esticadinho como um tambor.</p>
+          <h4>2. Como Transferir o Risco Sem Manchar</h4>
+          <ul>
+            <li><strong>Caneta Fantasminha (térmica):</strong> some instantaneamente com o calor do ferro ou secador — a favorita das aulas!</li>
+            <li><strong>Mesa de luz / janela:</strong> cole o risco no vidro durante o dia e copie suavemente com lápis 2B bem fino.</li>
+          </ul>
+          <h4>3. Arremate Limpo (Sem Nó Bolinha)</h4>
+          <p>Ao terminar um fio, leve a agulha para o avesso e passe por baixo de 3 ou 4 pontinhos já bordados, dê uma pequena laçada travando no último e corte rente. O avesso fica plano e elegante!</p>
+        `
+      },
+      {
+        tag: 'MÁQUINA DE COSTURA', read: '2 min',
+        title: 'Checklist de Emergência: Quando a Máquina "Trava"',
+        summary: 'Os 5 passos rápidos que resolvem 95% dos problemas na sala de aula antes de chamar assistência técnica.',
+        html: `
+          <h2>Checklist de Emergência: Quando a Máquina "Trava"</h2>
+          <p class="lead">Antes de mexer na tensão ou achar que a máquina quebrou, siga sempre esta ordem exata:</p>
+          <ul>
+            <li><strong>1. Levante o pé calcador e repasse a linha de cima do zero:</strong> 80% das emboladas embaixo acontecem porque a linha foi passada com o calcador abaixado (fora dos discos de tensão).</li>
+            <li><strong>2. Confira o sentido da bobina:</strong> ao puxar a linha da bobina, ela deve girar no sentido indicado no desenho da tampa (geralmente anti-horário, formando um "P").</li>
+            <li><strong>3. Troque a agulha:</strong> uma agulha minimamente torta ou com a ponta batida faz a máquina pular pontos e arrebentar linha o tempo todo.</li>
+            <li><strong>4. Limpe os fiapos da caixa de bobina:</strong> tire a chapa da agulha e passe um pincel seco (nunca assopre com a boca, pois a umidade enferruja o metal!).</li>
+            <li><strong>5. Teste com linha boa em retalho duplo:</strong> nunca teste tensão em uma única folha fina de tecido; dobre ao meio como numa costura real.</li>
+          </ul>
+        `
+      }
+    ];
 
-    function renderGallery() {
-      const cats = ['Todos', ...new Set(catalog.map(i => i.category))];
-      const bar = document.getElementById('galCats');
-      bar.innerHTML = '';
-      cats.forEach(c => {
-        const b = document.createElement('button');
-        b.className = 'pill-btn' + (c === galCat ? ' active' : '');
-        b.textContent = c;
-        b.onclick = () => { galCat = c; renderGallery(); };
-        bar.appendChild(b);
-      });
-      const list = catalog.filter(i => galCat === 'Todos' || i.category === galCat);
-      const grid = document.getElementById('galGrid');
-      grid.innerHTML = '';
-      list.forEach((it, idx) => {
+    function initBlog() {
+      const g = document.getElementById('blogGrid');
+      g.innerHTML = '';
+      ARTICLES.forEach((a, i) => {
         const c = document.createElement('div');
-        c.className = 'gal-card';
-        c.innerHTML = `<div class="gal-thumb"><img src="${it.src}" alt="${it.title}" loading="lazy"/></div><div class="gal-name">${it.title}</div>`;
-        c.onclick = () => openViewer(list, idx);
-        grid.appendChild(c);
+        c.className = 'blog-card';
+        c.innerHTML = `
+          <div>
+            <span class="blog-tag">${a.tag}</span>
+            <h3>${a.title}</h3>
+            <p>${a.summary}</p>
+          </div>
+          <div class="blog-foot"><span>Leitura: ${a.read}</span><span>Ler guia completo →</span></div>
+        `;
+        c.onclick = () => openArticle(i);
+        g.appendChild(c);
       });
     }
 
-    function openViewer(list, idx) { vList = list; vIdx = idx; vScale = 1; document.getElementById('viewer').classList.remove('hidden'); drawViewer(); }
+    function openArticle(i) {
+      const a = ARTICLES[i];
+      document.getElementById('artTag').textContent = `${a.tag} • ${a.read}`;
+      document.getElementById('artBody').innerHTML = a.html;
+      document.getElementById('articleModal').classList.remove('hidden');
+    }
+    function closeArticle() { document.getElementById('articleModal').classList.add('hidden'); }
+
+    // 6 Curated Enlevo Practical Charts
+    let charts = [], vIdx = 0, vScale = 1;
+    function renderCharts() {
+      const g = document.getElementById('chartsGrid');
+      g.innerHTML = '';
+      charts.forEach((it, idx) => {
+        const c = document.createElement('div');
+        c.className = 'chart-card';
+        c.innerHTML = `<div class="chart-thumb"><img src="${it.src}" alt="${it.title}" loading="lazy"/></div><div class="chart-name">${it.title}</div>`;
+        c.onclick = () => { vIdx = idx; vScale = 1; document.getElementById('viewer').classList.remove('hidden'); drawViewer(); };
+        g.appendChild(c);
+      });
+    }
     function closeViewer() { document.getElementById('viewer').classList.add('hidden'); }
     function drawViewer() {
-      const it = vList[vIdx]; if (!it) return;
+      const it = charts[vIdx]; if (!it) return;
       document.getElementById('vTitle').textContent = it.title;
       const img = document.getElementById('vImg'); img.src = it.src; vScale = 1; img.style.transform = 'scale(1)';
-      document.getElementById('vCount').textContent = `${vIdx + 1} de ${vList.length} • 2 toques para zoom`;
+      document.getElementById('vCount').textContent = `${vIdx + 1} de ${charts.length} • 2 toques para zoom`;
       document.getElementById('vPrev').style.visibility = vIdx > 0 ? 'visible' : 'hidden';
-      document.getElementById('vNext').style.visibility = vIdx < vList.length - 1 ? 'visible' : 'hidden';
+      document.getElementById('vNext').style.visibility = vIdx < charts.length - 1 ? 'visible' : 'hidden';
     }
-    function stepViewer(d) { const n = vIdx + d; if (n >= 0 && n < vList.length) { vIdx = n; drawViewer(); } }
+    function stepViewer(d) { const n = vIdx + d; if (n >= 0 && n < charts.length) { vIdx = n; drawViewer(); } }
     function zoomBy(d) { vScale = Math.min(4, Math.max(1, vScale + d)); document.getElementById('vImg').style.transform = `scale(${vScale})`; }
     function toggleDblZoom() { vScale = vScale > 1.2 ? 1 : 2.2; document.getElementById('vImg').style.transform = `scale(${vScale})`; }
 
     // =========================================================================
-    // NAVIGATION & CLOCK
+    // NAVIGATION & INIT
     // =========================================================================
     function go(name) {
-      stopPlay();
-      ['home', 'stitches', 'machine', 'cut', 'gallery'].forEach(v => {
+      ['home', 'stitches', 'machine', 'cut', 'blog'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
         document.getElementById('d-' + v).classList.toggle('active', v === name);
       });
       document.querySelector('.stage').scrollTop = 0;
-      if (name === 'gallery' && catalog.length) renderGallery();
+      if (name === 'stitches') { lastTs = performance.now(); }
     }
     function toggleFS() {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -881,8 +1068,10 @@
     initFabrics();
     initCutBoard();
     initQuickConv();
+    initBlog();
     tick(); setInterval(tick, 15000);
-    fetch('catalog.json').then(r => r.json()).then(d => { catalog = d; });
+    fetch('catalog.json').then(r => r.json()).then(d => { charts = d; renderCharts(); });
+    rafId = requestAnimationFrame(loopAnim);
   </script>
 </body>
 </html>
