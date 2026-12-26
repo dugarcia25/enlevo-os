@@ -1,0 +1,16 @@
+{
+  "name": "Enlevo OS — Ateliê & Escola de Costura",
+  "short_name": "Enlevo OS",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#12221A",
+  "theme_color": "#12221A",
+  "icons": [
+    {
+      "src": "assets/enlevo-logo.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}
