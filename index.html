@@ -61,18 +61,19 @@
     /* MAIN BODY */
     .body { position: relative; flex: 1; overflow: hidden; }
 
-    /* HOME DESKTOP */
+    /* HOME DESKTOP — Ultra-clean minimalist Enlevo botanical ambient gradient */
     #homeView {
       position: absolute; inset: 0;
-      background: url('assets/enlevo-wallpaper.jpg') center/cover no-repeat;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(164, 198, 160, 0.14) 0%, rgba(164, 198, 160, 0) 48%),
+        radial-gradient(circle at 18% 85%, rgba(45, 89, 66, 0.35) 0%, rgba(18, 34, 26, 0) 55%),
+        linear-gradient(135deg, #0E1B14 0%, #12221A 48%, #182E22 100%);
       display: flex; align-items: center;
       padding: 28px 36px; gap: 32px;
       overflow-y: auto;
     }
     #homeView::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(95deg, rgba(18, 34, 26, 0.35) 0%, rgba(18, 34, 26, 0.08) 55%, rgba(18, 34, 26, 0.18) 100%);
-      pointer-events: none;
+      content: none;
     }
     .home-left { position: relative; z-index: 1; flex: 0 0 38%; display: flex; flex-direction: column; justify-content: center; }
     .hero-greet { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 1.4px; margin-bottom: 6px; }
